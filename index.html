@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SyncMate</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>SyncMate</h1>
+
+    <div class="auth">
+      <button id="authorize_button" onclick="handleAuthClick()">Authorize</button>
+      <button id="signout_button" onclick="handleSignoutClick()">Sign Out</button>
+      <div id="status">Not signed in</div>
+    </div>
+
+    <form id="taskForm" class="task-form">
+      <label>Task title
+        <input id="title" required placeholder="e.g., Call client" />
+      </label>
+
+      <label>Date
+        <input id="date" type="date" required />
+      </label>
+
+      <label>Start time
+        <input id="startTime" type="time" required />
+      </label>
+
+      <label>End time
+        <input id="endTime" type="time" required />
+      </label>
+
+      <button id="syncBtn" type="submit">Sync to Google Calendar</button>
+    </form>
+
+    <div id="result" class="result"></div>
+  </main>
+
+  <!-- Your app logic -->
+  <script src="script.js"></script>
+
+  <!-- Google libraries -->
+  <script async defer src="https://apis.google.com/js/api.js" onload="gapiLoaded()"></script>
+  <script async defer src="https://accounts.google.com/gsi/client" onload="gisLoaded()"></script>
+</body>
+</html>
